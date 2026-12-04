@@ -28,10 +28,10 @@ Python 3.10+ and a browser are sufficient. The Excel workbook opens independentl
 ```bash
 python3 model/trade.py
 python3 model/refresh.py --as-of 2026-12-04
-python3 -m http.server 8000
+python3 -m http.server 8000 --bind 127.0.0.1 --directory prototype
 ```
 
-Open [the concept tester](http://localhost:8000/prototype/) after starting the server. Try 10,000 bags due in 14 days, then a longer delivery window. Export a comparison brief and session events from the page. Research responses stay separate in the CRM ledger.
+Open [the concept tester](http://localhost:8000/) after starting the server. Try 10,000 bags due in 14 days, then a longer delivery window. Export a comparison brief and session events from the page. Research responses stay separate in the CRM ledger.
 
 The model writes three cases and stress results to `build/`. The refresh produces account-stage rows, current comparable quote counts and review decisions. For real research, copy the three ledger CSVs from `ops/` to `private/`, populate them with dated evidence references, and run `python3 model/refresh.py --ledger private --out private/report --as-of YYYY-MM-DD`. Keep emails, contact details, vendor attachments, interview notes and identifiable raw analytics in private storage. The public workbook contains editable illustrative inputs and blank diligence fields. To rebuild it with the Codex workspace spreadsheet runtime, run `node model/workbook.mjs "$PWD"` with `@oai/artifact-tool` available.
 
