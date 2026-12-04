@@ -1,0 +1,31 @@
+buyer_id,company,segment,served_area,source_url,observed,priority,next_question,checked_on
+B01,Sunrise Materials,distributor,Vista,https://www.sunrisematerialsvista.com/erosion-control,Lists poly sandbags,A,Ask purchasing about last storm reorder,2026-12-04
+B02,LA County Sandbags,incumbent_channel,Gardena,https://lacountysandbags.com/sandbags/,Specialist advertises sandbags,A,Ask whether it qualifies overflow suppliers,2026-12-04
+B03,Low Desert Rock Supply,landscape_yard,Coachella Valley,https://lowdesertrocksupply.com/products/sand-bags,Lists 14×26 woven PP empty and filled,A,Ask about volume split and stockout timing,2026-12-04
+B04,An-Wil,incumbent_channel,Southern California,https://www.an-wil.com/,Erosion-control specialist lists sandbags,A,Ask category buyer about regional sourcing,2026-12-04
+B05,So Cal Sandbags,contractor,Southern California,https://socalsandbags.com/contact-us/,Operates in erosion control and site services,A,Ask estimator about acceptable substitutes and fill model,2026-12-04
+B06,Unitis Contractor Supplies,distributor,Southern California,https://unitisonline.com/burlap-sand-bag-14-x-26-empty,Lists a same-size burlap substitute,A,Ask which jobs permit woven PP,2026-12-04
+B07,White Cap,distributor,San Diego County,https://www.sandiegocounty.gov/content/sdc/dpw/watersheds/Storm.html,Named in county BMP vendor resources,A,Ask category purchasing about approved SKU and lead times,2026-12-04
+B08,Grangetto’s Farm & Garden Supply,landscape_yard,San Diego County,https://www.sandiegocounty.gov/content/sdc/dpw/watersheds/Storm.html,Named in county BMP vendor resources,A,Ask branch about seasonal replenishment,2026-12-04
+B09,RCP Block & Brick,landscape_yard,San Diego County,https://www.sandiegocounty.gov/content/sdc/dpw/watersheds/Storm.html,Named in county BMP vendor resources,B,Confirm bags stocked and centralized purchasing,2026-12-04
+B10,North County Supply,landscape_yard,San Diego County,https://www.sandiegocounty.gov/content/sdc/dpw/watersheds/Storm.html,Named in county BMP vendor resources,B,Confirm bag category and buyer role,2026-12-04
+B11,San Diego Rock Supply,landscape_yard,San Diego County,https://www.sandiegocounty.gov/content/sdc/dpw/watersheds/Storm.html,Named in county BMP vendor resources,B,Ask if bag supply is sourced or customer supplied,2026-12-04
+B12,Ewing Outdoor Supply,distributor,San Diego County,https://www.sandiegocounty.gov/content/sdc/dpw/watersheds/Storm.html,Named in county BMP vendor resources,B,Identify category manager and qualified-substitute policy,2026-12-04
+B13,Horizon Distributors,distributor,San Diego County,https://www.sandiegocounty.gov/content/sdc/dpw/watersheds/Storm.html,Named in county BMP vendor resources,B,Confirm branch authority and annual replenishment,2026-12-04
+B14,Heritage Landscape Supply,distributor,San Diego County,https://www.sandiegocounty.gov/content/sdc/dpw/watersheds/Storm.html,Named in county BMP vendor resources,B,Confirm regional demand and any shared purchasing entities,2026-12-04
+B15,SiteOne Landscape Supply,distributor,San Diego County,https://www.sandiegocounty.gov/content/sdc/dpw/watersheds/Storm.html,Named in county BMP vendor resources,B,Confirm procurement workflow and spec,2026-12-04
+B16,Summit Erosion Control,contractor,San Diego County,https://www.sandiegocounty.gov/content/sdc/dpw/watersheds/Storm.html,Named as BMP installer by county,B,Ask about job specs and owner-furnished stock,2026-12-04
+B17,Erosion Control Experts,contractor,Southern California,https://erosioncontrolexperts.com/,Publishes regional erosion-control services,B,Ask operations about repeat job quantities,2026-12-04
+B18,Hydrosprout,contractor,Escondido,https://hydrosprout.com/,Publishes regional erosion-control subcontracting services,B,Confirm whether crews buy bags or only hydroseed,2026-12-04
+B19,Mayfield Environmental Solutions,contractor,Southern California,https://www.mayfieldenv.com/hydroseeding-and-erosion-protection/,Publishes erosion-protection services,B,Confirm use of empty poly bags or substitute,2026-12-04
+B20,American Hydroseed & Erosion Control,contractor,Southern California,https://www.americanhydroseed.com/,Publishes regional erosion-control services,B,Ask which bag specs are acceptable,2026-12-04
+B21,Sand Building Materials,landscape_yard,Los Angeles County,https://www.sandbuildingmaterials.com/materials,Publishes landscape and construction materials,B,Confirm if category is stocked at all,2026-12-04
+B22,Grainger,national_channel,San Diego County,https://www.sandiegocounty.gov/content/sdc/dpw/watersheds/Storm.html,Named in county BMP vendor resources,C,Research central vendor onboarding and spec,2026-12-04
+B23,Home Depot,national_channel,San Diego County,https://www.sandiegocounty.gov/content/sdc/dpw/watersheds/Storm.html,Named in county BMP vendor resources,C,Research regional merchant path,2026-12-04
+B24,Lowe’s,national_channel,San Diego County,https://www.sandiegocounty.gov/content/sdc/dpw/watersheds/Storm.html,Named in county BMP vendor resources,C,Confirm channel structure and SKU eligibility,2026-12-04
+B25,Tractor Supply,national_channel,San Diego County,https://www.sandiegocounty.gov/content/sdc/dpw/watersheds/Storm.html,Named in county BMP vendor resources,C,Check portfolio fit and vendor path,2026-12-04
+B26,Ace Hardware,national_channel,San Diego County,https://www.sandiegocounty.gov/content/sdc/dpw/watersheds/Storm.html,Named in county BMP vendor resources,C,Check independent branch buying authority,2026-12-04
+B27,County of Orange,public_sector,Orange County,https://pwom.oc.gov/service-areas/oc-operations-maintenance/emergency-response,Publishes storm response operations,C,Research bid history and approved SKU,2026-12-04
+B28,County of Ventura,public_sector,Ventura County,https://publicworks.venturacounty.gov/wp/sandbag101/,Publishes public works sandbag resources,C,Research tender route and source of bags,2026-12-04
+B29,City of San Diego,public_sector,San Diego,https://www.sandiego.gov/elnino,Publishes storm preparedness and sandbag resources,C,Verify procurement owner and replenishment cycle,2026-12-04
+B30,City of Anaheim,public_sector,Anaheim,https://www.anaheim.gov/DocumentCenter/View/11115/Sandbag-Flyer,Publishes sand and empty bag locations,C,Check city purchasing history and stated spec,2026-12-04

@@ -1,0 +1,4 @@
+scenario,us_eligible_accounts,us_units_per_account,socal_eligible_accounts,socal_units_per_account,usd_per_unit,reachable_accounts,qualified_share,win_share_of_qualified,first_year_units_per_win,first_year_capacity
+Low,800,20000,60,12000,0.43,30,0.40,0.10,5000,10000
+Base,1500,30000,120,25000,0.50,30,0.50,0.20,10000,30000
+High,2500,50000,200,40000,0.55,30,0.65,0.30,15000,50000

@@ -1,0 +1,4 @@
+case_id,label,units,exw_usd_normalized,origin_usd,freight_usd,insurance_usd,customs_value_usd,duty_rate,entry_fees_usd,destination_usd,qa_usd,fulfillment_per_sale_usd,defect_rate,sell_through,liquidation_per_remaining_usd,sell_price_usd,deposit_pct,production_days,transit_and_clearance_days,sell_through_days,ar_days,annual_capital_rate
+domestic,US regional stock / 10k,10000,0.32,0,520,0,0,0,0,160,65,0.022,0.01,0.95,0.10,0.50,1,0,5,25,15,0.12
+lcl,Vietnam FCA / LCL / 10k,10000,0.145,270,1070,65,1450,0.20,270,1000,240,0.022,0.02,0.95,0.10,0.50,0.30,22,34,35,15,0.12
+fcl,Vietnam FCA / FCL / 50k,50000,0.121,400,2900,145,6050,0.20,430,1700,375,0.022,0.02,0.85,0.10,0.50,0.30,25,37,55,20,0.12

@@ -1,0 +1,9 @@
+private/
+build/
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+~$*
+.env*
+*.xlsx.inspect.ndjson

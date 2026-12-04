@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flood-control supply comparison</title>
+<style>
+  :root { color-scheme: light; font: 16px/1.5 system-ui, sans-serif; color: #182923; background: #f3f5ee; }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  main { max-width: 860px; margin: auto; padding: clamp(22px, 6vw, 58px) 22px; }
+  header { border-top: 4px solid #285943; padding-top: 24px; }
+  h1 { font: 600 clamp(2rem, 5vw, 3.4rem)/1.08 Georgia, serif; margin: 10px 0 14px; }
+  h2 { font-size: 1.15rem; margin: 0; }
+  p { margin: 8px 0 16px; }
+  .label { color: #285943; font-weight: 700; letter-spacing: .07em; font-size: .78rem; text-transform: uppercase; }
+  form, article { background: #fff; border: 1px solid #cbd7cc; border-radius: 10px; padding: 19px; }
+  form, .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+  label { display: grid; gap: 6px; font-weight: 600; }
+  input, button { font: inherit; border: 1px solid #718a7a; border-radius: 6px; min-height: 44px; padding: 8px 12px; }
+  input { min-width: 0; }
+  button { width: fit-content; color: white; background: #234f3b; cursor: pointer; }
+  button.secondary { color: #234f3b; background: white; }
+  button:hover { box-shadow: 0 2px 6px #0003; }
+  :focus-visible { outline: 3px solid #a65c14; outline-offset: 2px; }
+  .status { color: #285943; font-weight: 700; }
+  .status.miss { color: #9b3d19; }
+  .price { font-size: 1.9rem; margin: 8px 0; font-variant-numeric: tabular-nums; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+  .fine { font-size: .88rem; color: #405548; }
+  @media (max-width: 555px) { form, .cards { grid-template-columns: 1fr; } }
+</style>
+<main>
+  <header>
+    <span class="label">Southern California · Buyer research</span>
+    <h1>Compare replenishment options</h1>
+    <p>Empty 14 × 26 in woven polypropylene sandbags, 100 per bundle. Example offers for a buyer interview.</p>
+  </header>
+  <form id="requirements">
+    <label>Required quantity (bags)<input id="units" type="number" min="1" max="1000000" step="1" value="10000" required></label>
+    <label>Needed within (days)<input id="days" type="number" min="1" max="365" step="1" value="14" required></label>
+    <button>Compare options</button>
+  </form>
+  <section class="cards" id="options" aria-label="Supply options" aria-live="polite"></section>
+  <div class="actions">
+    <button type="button" class="secondary" id="brief">Export comparison brief</button>
+    <button type="button" class="secondary" id="events">Export session events</button>
+  </div>
+  <p class="fine">Session events stay in this tab until exported. Example prices and lead times are discussion inputs.</p>
+</main>
+<script>
+  const offers = [
+    {name: 'Local stock', min: 1000, days: 5, price: 0.52},
+    {name: 'Scheduled import', min: 10000, days: 62, price: 0.43}
+  ];
+  const money = new Intl.NumberFormat('en-US', {style: 'currency', currency: 'USD'});
+  const qty = new Intl.NumberFormat('en-US');
+  const session = Array.from(crypto.getRandomValues(new Uint32Array(2))).join('-');
+  const events = [];
+  const log = event => events.push({event, session, utc: new Date().toISOString()});
+  const form = document.querySelector('#requirements');
+  const units = document.querySelector('#units');
+  const days = document.querySelector('#days');
+  const options = document.querySelector('#options');
+
+  function readComparison() {
+    return offers.map(offer => {
+      const conflicts = [];
+      if (units.valueAsNumber < offer.min) conflicts.push('Below minimum');
+      if (days.valueAsNumber < offer.days) conflicts.push('Misses deadline');
+      const total = Math.ceil(units.valueAsNumber / 100) * 100 * offer.price;
+      return {...offer, status: conflicts.join(' · ') || 'Meets stated constraints', misses: conflicts.length > 0, total};
+    });
+  }
+  function render() {
+    options.innerHTML = readComparison().map(offer => [
+      '<article><h2>', offer.name, '</h2><p class="price">', money.format(offer.total),
+      '</p><p>', money.format(offer.price), ' / bag · ', qty.format(offer.min), ' minimum · ',
+      offer.days, ' days</p><p class="status', offer.misses ? ' miss' : '', '">',
+      offer.status, '</p></article>'
+    ].join('')).join('');
+  }
+  function download(name, content, type) {
+    const url = URL.createObjectURL(new Blob([content], {type}));
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = name;
+    anchor.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    render();
+    log('option_compared');
+  });
+  document.querySelector('#brief').addEventListener('click', () => {
+    if (!form.reportValidity()) return;
+    render();
+    const lines = ['Example offer comparison for buyer research', '14 × 26 in empty woven polypropylene, bundles of 100',
+      'Requested: ' + units.value + ' bags within ' + days.value + ' days. Totals round up to whole bundles.',
+      ...readComparison().map(o => [o.name, money.format(o.total), o.days + ' days', o.status].join(' | '))];
+    download('comparison-brief.txt', lines.join('\n'), 'text/plain');
+    log('brief_exported');
+  });
+  document.querySelector('#events').addEventListener('click', () => {
+    download('session-events.json', JSON.stringify(events, null, 2), 'application/json');
+  });
+  log('concept_viewed');
+  render();
+</script>
+</html>
