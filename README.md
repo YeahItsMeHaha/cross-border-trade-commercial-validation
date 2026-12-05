@@ -4,7 +4,7 @@
 
 Can independent U.S. distributors buy an equivalent 14 × 26 inch plain woven polypropylene sandbag from a new source at an acceptable price, minimum order and delivery window?
 
-**Decision · Continue buyer and supplier discovery. Hold imported inventory.** The 10,000-bag LCL case loses $271 under the modeled assumptions. The 50,000-bag FCL case earns $6,955 in modeled contribution, needs $14,126 in pre-collection cash and falls below the margin hurdle under combined stress. Validate with domestic quotes, recent buyer orders and a verified supplier sample before taking inventory risk. [Commercial feasibility report](docs/market-and-decision.md)
+**Decision · Continue evidence collection. Hold imported inventory.** Five supplier RFQs, two freight inquiries and one broker inquiry were sent on December 5, 2026. With public freight benchmarks and preliminary duties, the revised 50,000-bag 20GP case earns 11.6% modeled contribution and uses $18,420 before collection, missing the 15% and $15,000 thresholds. Counterparty replies are pending. [Phase 2 execution and model](docs/phase2-execution.md) · [Initial feasibility report](docs/market-and-decision.md)
 
 ## Evidence available today
 
@@ -19,7 +19,7 @@ Can independent U.S. distributors buy an equivalent 14 × 26 inch plain woven po
 | Product prototype and PRD | 1 | [Runnable concept tester](prototype/index.html) · [PRD](docs/prd.md) |
 | GTM and feasibility | 1 each | [GTM plan](docs/go-to-market.md) · [feasibility report](docs/market-and-decision.md) |
 
-The registers are a public research snapshot as of December 4, 2026. They include adjacent manufacturers, alternate channels and public agencies with different levels of fit. Their source and open question are visible in each row. No contact has been made through this project and neither supplier performance nor buyer demand has been field-validated.
+The registers are a public research snapshot as of December 4, 2026. They include adjacent manufacturers, alternate channels and public agencies with different levels of fit. Each row shows the source and open question. The December 5 outreach is logged separately. Supplier performance and buyer demand still await field validation.
 
 ## Run locally
 
@@ -27,6 +27,7 @@ Python 3.10+ and a browser are sufficient. The Excel workbook opens independentl
 
 ```bash
 python3 model/trade.py
+python3 model/phase2.py
 python3 model/refresh.py --as-of 2026-12-04
 python3 -m http.server 8000 --bind 127.0.0.1 --directory prototype
 ```
